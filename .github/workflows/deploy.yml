@@ -1,8 +1,9 @@
 name: Deploy Doomsday Site
+# Aws actions credentials are manually added in github repo->settings->secrets and variables->actions ==> key and value
 
 on:
   push:
-    branches: [ main ] 
+    branches: [main]
 
 jobs:
   build-and-deploy:
