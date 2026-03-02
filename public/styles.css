@@ -1,0 +1,131 @@
+:root {
+  --bg: #0a0a0a;
+  --accent: #ff0000;
+  --text: #e2e8f0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-transform: uppercase;
+}
+
+.scanline {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(to bottom, rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+              linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 4px, 3px 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.container {
+  text-align: center;
+  z-index: 5;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  letter-spacing: 0.5em;
+  color: #64748b;
+  margin-bottom: 2rem;
+  animation: flicker 4s infinite;
+}
+
+.timer {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 15px var(--accent);
+}
+
+.logo {
+  font-size: 5rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  position: relative;
+}
+
+.logo span {
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+.release-info {
+  margin-top: 3rem;
+  border-top: 1px solid rgba(255, 0, 0, 0.2);
+  padding-top: 1.5rem;
+}
+
+.release-label {
+  font-size: 0.7rem;
+  color: var(--accent);
+  letter-spacing: 0.3em;
+  margin: 0;
+}
+
+.release-date {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #475569;
+  margin-top: 0.5rem;
+}
+
+.system-failure {
+  background-color: #7f0000;
+  animation: screen-shake 0.1s infinite;
+}
+
+.system-failure .logo, 
+.system-failure .timer {
+  color: white;
+  text-shadow: 0 0 20px #fff, 5px 5px 0 #000;
+}
+
+.system-failure .scanline {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.3),
+    rgba(0, 0, 0, 0.3) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  opacity: 0.8;
+}
+
+@keyframes screen-shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  25% { transform: translate(-1px, -2px) rotate(-1deg); }
+  50% { transform: translate(-3px, 0px) rotate(1deg); }
+  75% { transform: translate(3px, 2px) rotate(0deg); }
+  100% { transform: translate(1px, -1px) rotate(-1deg); }
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.4; }
+}
+
+.logo::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  left: 2px;
+  text-shadow: -2px 0 #ff00c1;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(31px, 9999px, 94px, 0); }
+  20% { clip: rect(62px, 9999px, 42px, 0); }
+  100% { clip: rect(13px, 9999px, 86px, 0); }
+}
